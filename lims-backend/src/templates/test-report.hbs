@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Test Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.3;
+            color: #2c3e50;
+            background: white;
+            padding: 15mm;
+            font-size: 9px;
+        }
+        
+        .report-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+        }
+        
+        /* Asymmetrical Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2980b9;
+            margin-bottom: 20px;
+        }
+        
+        .header-left {
+            flex: 1;
+        }
+        
+        .lab-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2980b9;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+        
+        .lab-subtitle {
+            font-size: 11px;
+            color: #34495e;
+            font-weight: 400;
+        }
+        
+        .header-right {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            min-width: 200px;
+        }
+        
+        .report-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2980b9;
+            margin-bottom: 8px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+        
+        .metadata-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            font-size: 8px;
+        }
+        
+        .metadata-label {
+            font-weight: 500;
+            color: #7f8c8d;
+        }
+        
+        .metadata-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        /* Compact Information Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-section {
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: #f8fafc;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #2980b9;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-content {
+            padding: 12px;
+        }
+        
+        .data-row {
+            display: flex;
+            align-items: center;
+            padding: 3px 0;
+            border-bottom: 1px dotted #ecf0f1;
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            font-weight: 500;
+            color: #34495e;
+            min-width: 70px;
+            font-size: 8px;
+        }
+        
+        .data-value {
+            font-weight: 400;
+            color: #2c3e50;
+            margin-left: 8px;
+            flex: 1;
+            font-size: 8px;
+        }
+        
+        /* Enhanced Results Table */
+        .results-table-container {
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: #2980b9;
+            color: white;
+            padding: 10px 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+        }
+        
+        .results-table th {
+            background: #f8fafc;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #34495e;
+            border-bottom: 2px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+        }
+        
+        .results-table th:last-child {
+            border-right: none;
+        }
+        
+        .results-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            border-right: 1px solid #f1f5f9;
+        }
+        
+        .results-table td:last-child {
+            border-right: none;
+        }
+        
+        .results-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .test-parameter {
+            font-weight: 500;
+            color: #34495e;
+        }
+        
+        .test-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .test-unit {
+            color: #7f8c8d;
+            font-size: 8px;
+        }
+        
+        .test-range {
+            color: #7f8c8d;
+            font-size: 8px;
+        }
+        
+        .status-normal {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        
+        .status-abnormal {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .status-critical {
+            color: #e74c3c;
+            font-weight: 700;
+            background: #ffebee;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        /* Compact Description */
+        .description-section {
+            background: #fef9e7;
+            border-left: 3px solid #f39c12;
+            padding: 10px 12px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .description-title {
+            font-size: 10px;
+            font-weight: 600;
+            color: #f39c12;
+            margin-bottom: 6px;
+        }
+        
+        .description-content {
+            color: #34495e;
+            line-height: 1.4;
+            font-size: 8px;
+        }
+        
+        /* Signature Section */
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .signature-box {
+            text-align: center;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        
+        .signature-title {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+            font-size: 9px;
+        }
+        
+        .signature-line {
+            border-bottom: 1px solid #34495e;
+            height: 20px;
+            margin: 8px 0;
+            position: relative;
+        }
+        
+        .signature-name {
+            font-size: 8px;
+            color: #2c3e50;
+            margin-top: 4px;
+        }
+        
+        .signature-role {
+            font-size: 7px;
+            color: #7f8c8d;
+            margin-top: 2px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 7px;
+            color: #7f8c8d;
+        }
+        
+        .footer-main {
+            font-weight: 500;
+            color: #34495e;
+            margin-bottom: 4px;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 7px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #d5f4e6;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+        
+        /* Print Optimization */
+        @media print {
+            body {
+                margin: 0;
+                padding: 10mm;
+                font-size: 8px;
+            }
+            
+            .report-container {
+                max-width: none;
+            }
+            
+            .header {
+                page-break-inside: avoid;
+            }
+            
+            .results-table-container {
+                page-break-inside: avoid;
+            }
+            
+            .signature-section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <!-- Asymmetrical Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="lab-name">LIMS Medical Laboratory</div>
+                <div class="lab-subtitle">Laboratory Information Management System</div>
+                <div class="lab-subtitle">lab@lims.edu | +94-11-1234567 | www.lims.edu</div>
+            </div>
+            <div class="header-right">
+                <div class="report-title">LABORATORY TEST REPORT</div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Report ID:</span>
+                    <span class="metadata-value">{{reportId}}</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Generated:</span>
+                    <span class="metadata-value">{{formatDateTime generatedAt}}</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Status:</span>
+                    <span class="metadata-value">
+                        <span class="status-badge">{{test.status}}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compact Information Grid -->
+        <div class="info-grid">
+            <div class="info-section">
+                <div class="section-header">Patient Information</div>
+                <div class="section-content">
+                    <div class="data-row">
+                        <span class="data-label">ID:</span>
+                        <span class="data-value">{{patient.patientId}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Name:</span>
+                        <span class="data-value">{{patient.user.firstName}} {{patient.user.lastName}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">DOB:</span>
+                        <span class="data-value">{{formatDate patient.dob}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Gender:</span>
+                        <span class="data-value">{{patient.gender}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Email:</span>
+                        <span class="data-value">{{patient.user.email}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Phone:</span>
+                        <span class="data-value">{{patient.user.phoneNumber}}</span>
+                    </div>
+                    {{#if test.referredBy}}
+                    <div class="data-row" style="border-top: 1px solid #e2e8f0; padding-top: 6px; margin-top: 6px;">
+                        <span class="data-label" style="font-weight: 600; color: #2980b9;">Referred By:</span>
+                        <span class="data-value" style="font-weight: 600; color: #2c3e50;">{{test.referredBy}}</span>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">Test Information</div>
+                <div class="section-content">
+                    <div class="data-row">
+                        <span class="data-label">Type:</span>
+                        <span class="data-value" style="font-weight: 600;">{{testType.name}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Test ID:</span>
+                        <span class="data-value" style="font-family: 'Courier New', monospace; font-size: 10px; color: #2980b9; font-weight: 700; letter-spacing: 1px; background: #e3f2fd; padding: 2px 8px; border-radius: 3px;">{{#if test.testNumber}}{{test.testNumber}}{{else}}TID-{{substring test.id 0 5}}{{/if}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Tested:</span>
+                        <span class="data-value">{{formatDate test.createdAt}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Completed:</span>
+                        <span class="data-value">{{formatDate test.completedAt}}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Technician:</span>
+                        <span class="data-value" style="font-weight: 500;">
+                            {{#if technician}}
+                                {{technician.user.firstName}} {{technician.user.lastName}}
+                            {{else}}
+                                Not Assigned
+                            {{/if}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         <!-- Enhanced Results Table -->
+        <div class="results-table-container">
+            <div class="table-header">Test Results & Analysis</div>
+            {{#if test.result}}
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each test.result}}
+                            <tr>
+                                <td class="test-parameter">{{@key}}</td>
+                                <td class="test-value">
+                                    {{#if this.value}}
+                                        {{this.value}}
+                                    {{else}}
+                                        {{this}}
+                                    {{/if}}
+                                </td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            {{else}}
+                <div style="padding: 20px; text-align: center; color: #7f8c8d; font-style: italic;">
+                    No results available at this time.
+                </div>
+            {{/if}}
+        </div>
+
+        <!-- Reference Range Information -->
+        <div class="description-section">
+            <div class="description-title">Reference Range Information</div>
+            <div class="description-content">
+                <strong>{{testType.name}} Reference Range:</strong> {{testType.referenceRange}}
+                {{#if testType.description}}
+                <br><br>
+                <strong>Test Description:</strong> {{testType.description}}
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section">
+            <div class="signature-box">
+                <div class="signature-title">Tested By</div>
+                <div class="signature-line"></div>
+                <div class="signature-name">
+                    {{#if technician}}
+                        {{technician.user.firstName}} {{technician.user.lastName}}
+                    {{else}}
+                        ________________
+                    {{/if}}
+                </div>
+                <div class="signature-role">Medical Laboratory Technician</div>
+            </div>
+            
+            <div class="signature-box">
+                <div class="signature-title">Validated By</div>
+                <div class="signature-line"></div>
+                <div class="signature-name">________________</div>
+                <div class="signature-role">Laboratory Director</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-main">
+                This report is electronically generated and valid without signature.
+            </div>
+            <div>
+                Contact LIMS Laboratory for any queries or clarifications regarding this report.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

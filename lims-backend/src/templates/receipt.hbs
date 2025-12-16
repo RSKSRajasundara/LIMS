@@ -1,0 +1,182 @@
+<!-- filepath: d:\LIMS-main\lims-backend\src\templates\receipt.hbs -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Receipt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .receipt-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    .company-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #007bff;
+      margin-bottom: 5px;
+    }
+    .company-details {
+      font-size: 12px;
+      color: #666;
+    }
+    .receipt-title {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      color: #333;
+    }
+    .receipt-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .info-section {
+      flex: 1;
+    }
+    .info-label {
+      font-weight: bold;
+      color: #555;
+    }
+    .info-value {
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .payment-details {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 30px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #dee2e6;
+    }
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+    .detail-label {
+      font-weight: bold;
+      color: #555;
+    }
+    .detail-value {
+      color: #333;
+    }
+    .total-amount {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 5px;
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .status-completed {
+      background-color: #28a745;
+      color: white;
+    }
+    .status-pending {
+      background-color: #ffc107;
+      color: #333;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #dee2e6;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt-container">
+    <div class="header">
+      <div class="company-name">{{company.name}}</div>
+      <div class="company-details">
+        {{company.address}}<br>
+        Phone: {{company.phone}} | Email: {{company.email}}
+      </div>
+    </div>
+
+    <div class="receipt-title">PAYMENT RECEIPT</div>
+
+    <div class="receipt-info">
+      <div class="info-section">
+        <div class="info-label">Receipt Number:</div>
+        <div class="info-value">{{receiptNumber}}</div>
+        <div class="info-label">Date:</div>
+        <div class="info-value">{{date}}</div>
+      </div>
+      <div class="info-section" style="text-align: right;">
+        <div class="info-label">Patient Details:</div>
+        <div class="info-value">{{patient.name}}</div>
+        <div class="info-value">ID: {{patient.patientId}}</div>
+        <div class="info-value">{{patient.email}}</div>
+        <div class="info-value">{{patient.phone}}</div>
+      </div>
+    </div>
+
+    <div class="payment-details">
+      {{#if test}}
+      <div class="detail-row">
+        <div class="detail-label">Test Name:</div>
+        <div class="detail-value">{{test.name}}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Description:</div>
+        <div class="detail-value">{{test.description}}</div>
+      </div>
+      {{/if}}
+      <div class="detail-row">
+        <div class="detail-label">Payment Method:</div>
+        <div class="detail-value">{{paymentMethod}}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Payment Status:</div>
+        <div class="detail-value">
+          <span class="status-badge status-{{#if (eq status 'COMPLETED')}}completed{{else}}pending{{/if}}">
+            {{status}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-amount">
+      Total Amount Paid: LKR {{amount}}
+    </div>
+
+    <div class="footer">
+      <p>Thank you for choosing {{company.name}}!</p>
+      <p>This is a computer-generated receipt and does not require a signature.</p>
+      <p><em>For any queries, please contact us at {{company.email}} or {{company.phone}}</em></p>
+    </div>
+  </div>
+</body>
+</html>

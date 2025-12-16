@@ -1,0 +1,435 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+// Enums
+enum UserRole {
+  ADMIN
+  PATIENT
+  TECHNICIAN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum TestStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  VALIDATED
+}
+
+enum SampleStatus {
+  COLLECTED
+  IN_PROCESS
+  DISPOSED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  INSURANCE
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum RefundStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum NotificationType {
+  REMINDER
+  ALERT
+  INFO
+}
+
+enum NotificationStatus {
+  UNREAD
+  READ
+}
+
+enum InventoryCategory {
+  CHEMICAL
+  REAGENT
+  TEST_KIT
+  CONSUMABLE
+  EQUIPMENT
+  OTHER
+}
+
+enum TransactionType {
+  PURCHASE
+  USAGE
+  ADJUSTMENT
+  WASTE
+  EXPIRED
+}
+
+enum AlertType {
+  LOW_STOCK
+  EXPIRING_SOON
+  EXPIRED
+}
+
+// Models
+model User {
+  id           String     @id @default(uuid())
+  username     String     @unique
+  passwordHash String
+  role         UserRole
+  firstName    String
+  lastName     String
+  email        String     @unique
+  phoneNumber  String
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Relations
+  patient       Patient?
+  staff         Staff?
+  notifications Notification[]
+  auditLogs     AuditLog[]
+  processedRefunds Refund[] @relation("RefundProcessor")
+
+  @@map("users")
+}
+
+model Patient {
+  id             String  @id @default(uuid())
+  patientId      String  @unique
+  dob            DateTime
+  gender         Gender
+  address        String
+  billingInfo    Json?
+  medicalHistory String?
+
+  // Relations
+  user         User          @relation(fields: [id], references: [id], onDelete: Cascade)
+  patientTests PatientTest[]
+  samples      Sample[]
+  payments     Payment[]
+
+  @@map("patients")
+}
+
+model Staff {
+  id          String @id @default(uuid())
+  staffId     String @unique
+  designation String
+  schedule    Json?
+  contactInfo String?
+
+  // Relations
+  user         User          @relation(fields: [id], references: [id], onDelete: Cascade)
+  patientTests PatientTest[]
+  schedules    Schedule[]
+
+  @@map("staff")
+}
+
+model TestType {
+  id                String     @id @default(uuid())
+  name              String
+  description       String?
+  fee               Decimal    @db.Decimal(10, 2)
+  unit              String     @default("units")
+  referenceRange    String     @default("TBD")
+  resultFormat      String?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  // Relations
+  patientTests      PatientTest[]
+  requiredChemicals TestTypeInventory[]
+
+  @@map("test_types")
+}
+
+model PatientTest {
+  id           String     @id @default(uuid())
+  testNumber   String?    @unique
+  patientId    String
+  testTypeId   String
+  technicianId String?
+  sampleId     String?
+  referredBy   String?     @default("s")
+  status       TestStatus @default(PENDING)
+  result       Json?
+  reportUrl    String?
+  createdAt    DateTime   @default(now())
+  completedAt  DateTime?
+
+  // Relations
+  patient         Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  testType        TestType          @relation(fields: [testTypeId], references: [id])
+  technician      Staff?            @relation(fields: [technicianId], references: [id])
+  sample          Sample?           @relation(fields: [sampleId], references: [id])
+  inventoryUsages InventoryUsage[]
+  payment         Payment?
+
+  @@map("patient_tests")
+}
+
+model Sample {
+  id             String       @id @default(uuid())
+  barcode        String       @unique
+  patientId      String
+  collectionDate DateTime
+  status         SampleStatus @default(COLLECTED)
+  disposedAt     DateTime?
+
+  // Relations
+  patient      Patient       @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientTests PatientTest[]
+
+  @@map("samples")
+}
+
+model Inventory {
+  id               String            @id @default(uuid())
+  itemCode         String            @unique
+  name             String
+  description      String?
+  category         InventoryCategory
+  manufacturer     String?
+  catalogNumber    String?
+  lotNumber        String?
+  batchNumber      String?
+  quantity         Decimal           @db.Decimal(10, 3)
+  unit             String
+  minimumStock     Decimal           @db.Decimal(10, 3)
+  reorderLevel     Decimal           @db.Decimal(10, 3)
+  unitPrice        Decimal?          @db.Decimal(10, 2)
+  supplierId       String?
+  purchaseDate     DateTime?
+  expiryDate       DateTime?
+  storageLocation  String?
+  storageConditions String?
+  isActive         Boolean           @default(true)
+  notes            String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  // Relations
+  supplier        Supplier?              @relation(fields: [supplierId], references: [id])
+  linkedTestTypes TestTypeInventory[]
+  usages          InventoryUsage[]
+  transactions    InventoryTransaction[]
+  alerts          InventoryAlert[]
+
+  @@map("inventory")
+}
+
+model Supplier {
+  id           String      @id @default(uuid())
+  name         String      @unique
+  contactPerson String?
+  email        String?
+  phone        String?
+  address      String?
+  website      String?
+  notes        String?
+  isActive     Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  // Relations
+  inventory Inventory[]
+
+  @@map("suppliers")
+}
+
+model TestTypeInventory {
+  id              String  @id @default(uuid())
+  testTypeId      String
+  inventoryId     String
+  quantityPerTest Decimal @db.Decimal(10, 3) @default(0)
+  isRequired      Boolean @default(true)
+  notes           String?
+
+  // Relations
+  testType  TestType  @relation(fields: [testTypeId], references: [id], onDelete: Cascade)
+  inventory Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+
+  @@unique([testTypeId, inventoryId])
+  @@map("test_type_inventory")
+}
+
+model InventoryUsage {
+  id            String   @id @default(uuid())
+  inventoryId   String
+  patientTestId String
+  quantityUsed  Decimal  @db.Decimal(10, 3)
+  notes         String?
+  loggedBy      String?
+  loggedAt      DateTime @default(now())
+
+  // Relations
+  inventory   Inventory   @relation(fields: [inventoryId], references: [id])
+  patientTest PatientTest @relation(fields: [patientTestId], references: [id])
+
+  @@map("inventory_usage")
+}
+
+model InventoryTransaction {
+  id              String          @id @default(uuid())
+  inventoryId     String
+  transactionType TransactionType
+  quantity        Decimal         @db.Decimal(10, 3)
+  quantityBefore  Decimal         @db.Decimal(10, 3)
+  quantityAfter   Decimal         @db.Decimal(10, 3)
+  reference       String?
+  notes           String?
+  performedBy     String?
+  createdAt       DateTime        @default(now())
+
+  // Relations
+  inventory Inventory @relation(fields: [inventoryId], references: [id])
+
+  @@map("inventory_transactions")
+}
+
+model InventoryAlert {
+  id          String    @id @default(uuid())
+  inventoryId String
+  alertType   AlertType
+  message     String
+  threshold   Decimal?  @db.Decimal(10, 3)
+  isResolved  Boolean   @default(false)
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  // Relations
+  inventory Inventory @relation(fields: [inventoryId], references: [id])
+
+  @@map("inventory_alerts")
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  patientId     String
+  patientTestId String?       @unique
+  amount        Decimal       @db.Decimal(10, 2)
+  paymentMethod PaymentMethod @default(CASH)
+  status        PaymentStatus @default(PENDING)
+  receiptUrl    String?
+  transactionId String?
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  // Relations
+  patient     Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientTest PatientTest? @relation(fields: [patientTestId], references: [id], onDelete: Cascade)
+  refunds     Refund[]
+
+  @@map("payments")
+}
+
+model Refund {
+  id          String       @id @default(uuid())
+  paymentId   String
+  amount      Decimal      @db.Decimal(10, 2)
+  reason      String
+  status      RefundStatus @default(PENDING)
+  processedBy String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  // Relations
+  payment   Payment @relation(fields: [paymentId], references: [id])
+  processor User?   @relation("RefundProcessor", fields: [processedBy], references: [id])
+
+  @@map("refunds")
+}
+
+model Schedule {
+  id         String    @id @default(uuid())
+  staffId    String
+  dayOfWeek  DayOfWeek
+  startTime  DateTime  @db.Time
+  endTime    DateTime  @db.Time
+  isOverride Boolean   @default(false)
+
+  // Relations
+  staff Staff @relation(fields: [staffId], references: [id])
+
+  @@map("schedules")
+}
+
+model Notification {
+  id        String             @id @default(uuid())
+  userId    String
+  message   String
+  type      NotificationType
+  status    NotificationStatus @default(UNREAD)
+  createdAt DateTime           @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  timestamp  DateTime @default(now())
+  ipAddress  String
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model IdCounter {
+  id         String   @id @default(uuid())
+  entityType String   @unique
+  lastNumber Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("id_counters")
+}

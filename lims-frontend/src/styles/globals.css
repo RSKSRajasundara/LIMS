@@ -1,0 +1,742 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* Global Styles for LIMS Frontend - Light Theme */
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Typography improvements with Poppins */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+/* Layout Styles */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  background-color: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  flex: 1 0 auto;
+  padding-bottom: 2rem;
+}
+
+.footer {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* Light Sidebar Styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: linear-gradient(180deg, #ffffff 0%, #9acafb 100%);
+  border-right: 1px solid #e9ecef;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+}
+
+.main-content.sidebar-minimized {
+  margin-left: 70px;
+}
+
+/* Sidebar minimize/expand styles */
+.sidebar-minimized {
+  width: 70px;
+}
+
+.sidebar-minimized .sidebar-header h5,
+.sidebar-minimized .sidebar-header small,
+.sidebar-minimized .user-info-text {
+  display: none;
+}
+
+.sidebar-minimized .nav-link {
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.sidebar-minimized .user-avatar {
+  margin: 0;
+}
+
+.sidebar-minimized .sidebar-user-info {
+  padding: 0.5rem;
+}
+
+/* Tooltip styles for minimized sidebar */
+.sidebar-minimized .nav-link:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 70px;
+  background: #333;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+  z-index: 1000;
+  font-size: 0.875rem;
+}
+
+/* Sidebar Header */
+.sidebar-header h5 {
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+
+.sidebar-header small {
+  font-family: 'Poppins', sans-serif;
+  color: #6c757d;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Links */
+.sidebar .nav-link {
+  font-family: 'Poppins', sans-serif;
+  color: #495057 !important;
+  padding: 0.75rem 1.5rem;
+  margin: 0.25rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #f8f9fa;
+  color: #2196f3 !important;
+  border-color: #e3f2fd;
+  transform: translateX(2px);
+}
+
+.sidebar .nav-link.active {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+  border-color: transparent;
+}
+
+.sidebar .nav-link i {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* User Info Section */
+.sidebar-user-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+  color: white;
+  font-weight: bold;
+}
+
+.user-info-text .user-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.125rem;
+}
+
+.user-info-text .user-email {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+/* Logo Styles for Sidebar */
+.logo-container {
+  flex: 1;
+}
+
+.sidebar-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 40px; /* Adjust this value based on your logo size */
+  width: auto;
+  display: block;
+}
+
+.minimized-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-logo-minimized {
+  max-width: 32px; /* Adjust this value based on your logo size */
+  height: auto;
+  max-height: 32px;
+  width: auto;
+  display: block;
+}
+
+/* Adjust the toggle button positioning when minimized */
+.sidebar-minimized .toggle-btn {
+  margin: 0 auto;
+  display: block;
+}
+
+/* Ensure proper spacing in header when not minimized */
+.sidebar-header .d-flex {
+  gap: 0.5rem;
+}
+
+/* Make sure the logo container doesn't interfere with button */
+.sidebar-header .logo-container {
+  margin-right: 0.5rem;
+}
+
+/* Header Styles */
+.header {
+  background: linear-gradient(135deg, #0e5187, #33577c);
+  color: white;
+  padding: 0.75rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #1976d2;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  max-width: 100%;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.header-title {
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Header notification button styling */
+.header .btn-outline-primary {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.header .btn-outline-primary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+/* Header user dropdown button */
+.header .btn-primary {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.header .btn-primary:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Content Area */
+.content-area {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 70px);
+}
+/* Card Styles */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background-color: #207dda;
+  border-bottom: 1px solid #e9ecef;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 1rem 1.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Statistics Cards */
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: white;
+}
+
+/* Role-specific icon backgrounds */
+.stat-icon.primary {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+}
+
+.stat-icon.success {
+  background: linear-gradient(135deg, #4caf50, #388e3c);
+}
+
+.stat-icon.warning {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.stat-icon.info {
+  background: linear-gradient(135deg, #00bcd4, #0097a7);
+}
+
+/* Login card specific styles */
+.login-card {
+  max-width: 100%;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  background-color: rgb(255, 255, 255);
+  transition: box-shadow 0.3s ease; /* Only animate shadow, not transform */
+}
+
+.login-card .card-body {
+  padding: 2rem;
+}
+
+/* Override the general card hover effect for login card */
+.login-card:hover {
+  transform: none; /* Prevent movement */
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2); /* Only enhance shadow */
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .login-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .login-icon i {
+    font-size: 36px !important;
+  }
+}
+
+/* Enhanced Login Page Styles */
+.login-icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-color: #e9ecef;
+  transition: all 0.2s ease;
+  width: 45px;
+  justify-content: center;
+}
+
+.input-group:focus-within .input-group-text {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+}
+.btn-outline-secondary {
+  border-color: #e9ecef;
+  color: #6c757d;
+  background: transparent;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  color: #495057;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.125rem;
+  border: 1px solid #dee2e6;
+}
+
+/* Icon consistency */
+.fas {
+  font-size: inherit;
+}
+
+/* Form label enhancements */
+.form-label {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.form-label i {
+  color: #2196f3;
+  font-size: 16px;
+}
+
+/* Input group for password field */
+.input-group .form-control {
+  border-right: none;
+}
+
+.input-group .btn-outline-secondary {
+  border-left: none;
+  border-color: #e9ecef;
+  background: #f8f9fa;
+}
+
+.input-group .form-control:focus {
+  border-right: none;
+}
+
+.input-group .form-control:focus + .btn-outline-secondary {
+  border-color: #b4c0ca;
+  border-left: none;
+}
+
+.input-group-text .fas {
+  font-size: 16px;
+}
+
+  /* Button Styles */
+  .btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6abf3c, #1976d2);
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+.btn-outline-primary {
+  border: 2px solid #2196f3;
+  color: #2196f3;
+  background: transparent;
+}
+
+.btn-outline-primary:hover {
+  background: #2196f3;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Table Styles */
+.table {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.table thead th {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 1rem;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Form Styles */
+.form-control,
+.form-select {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 0 0.2rem rgba(33, 150, 243, 0.15);
+}
+
+/* Badge Styles */
+.badge {
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.5em 0.75em;
+  border-radius: 6px;
+}
+
+/* Alert Styles */
+.alert {
+  border-radius: 8px;
+  border: none;
+  padding: 1rem 1.25rem;
+}
+
+.alert-success {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+  border-left: 4px solid #4caf50;
+}
+
+.alert-danger {
+  background-color: #ffebee;
+  color: #c62828;
+  border-left: 4px solid #f44336;
+}
+
+.alert-warning {
+  background-color: #fff8e1;
+  color: #ef6c00;
+  border-left: 4px solid #ff9800;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border-left: 4px solid #2196f3;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px; /* Ensure consistent width on mobile */
+  }
+  
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0; /* No margin on mobile */
+  }
+
+  .main-content.sidebar-minimized {
+    margin-left: 0; /* No margin on mobile even when minimized */
+  }
+  
+  .content-area {
+    padding: 1rem;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: #2196f3;
+    border: none;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+/* Sidebar Scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Role-specific themes */
+.admin-theme .sidebar .nav-link.active {
+  background: linear-gradient(135deg, #f44336, #d32f2f) !important;
+}
+
+.technician-theme .sidebar .nav-link.active {
+  background: linear-gradient(135deg, #ff9800, #f57c00) !important;
+}
+
+.patient-theme .sidebar .nav-link.active {
+  background: linear-gradient(135deg, #4caf50, #388e3c) !important;
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+.spinner-border {
+  color: #2196f3;
+}
+
+/* Utility Classes */
+.text-primary {
+  color: #2196f3 !important;
+}
+
+.bg-light {
+  background-color: #f8f9fa !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.rounded {
+  border-radius: 8px !important;
+}
+
+/* Dashboard Welcome Section */
+.dashboard-welcome {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(33, 150, 243, 0.3);
+}
